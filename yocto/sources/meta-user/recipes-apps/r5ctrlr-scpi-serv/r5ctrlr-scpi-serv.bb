@@ -17,7 +17,7 @@ SRC_URI = \
      file://scpi-balder.conf \
     "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
@@ -35,16 +35,16 @@ RDEPENDS:${PN}:append = "libmetal open-amp"
 do_install() {
         if ${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'true', 'false', d)}; then
             install -d ${D}${sysconfdir}/init.d/
-            install -m 0755 ${WORKDIR}/r5ctrlr-scpi-serv-init ${D}${sysconfdir}/init.d/
+            install -m 0755 ${S}/r5ctrlr-scpi-serv-init ${D}${sysconfdir}/init.d/
         fi
 
         install -d ${D}/${bindir}
         install -d ${D}/${sysconfdir}
         install -m 0755 ${S}/r5ctrlr-scpi-serv ${D}/${bindir}
         install -d ${D}${systemd_system_unitdir}
-        install -m 0644 ${WORKDIR}/r5ctrlr-scpi-serv.service ${D}${systemd_system_unitdir}
-        install -m 0644 ${WORKDIR}/scpi.conf ${D}${sysconfdir}
-        install -m 0644 ${WORKDIR}/scpi-balder.conf ${D}${sysconfdir}
+        install -m 0644 ${S}/r5ctrlr-scpi-serv.service ${D}${systemd_system_unitdir}
+        install -m 0644 ${S}/scpi.conf ${D}${sysconfdir}
+        install -m 0644 ${S}/scpi-balder.conf ${D}${sysconfdir}
 }
 
 FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES','sysvinit','${sysconfdir}/*', '', d)}"

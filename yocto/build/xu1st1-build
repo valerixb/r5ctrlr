@@ -14,11 +14,26 @@ rm -rf ./saved_images/xu1st1/*
 #rebuild
 MACHINE=r5ctrlr-xu1st1 bitbake xilinx-bootbin
 MACHINE=amd-cortexa53-common bitbake edf-linux-disk-image -r ./conf/xu1st1-override.conf
+
 # add boot.bin to image EFI partition
-wic cp \
- tmp/deploy/images/r5ctrlr-xu1st1/boot.bin \
- tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic:1
-#recompute blockmap
+# we don't have wic any more, so we must use mcopy instead
+
+# old command with wic cp
+#wic cp \
+# tmp/deploy/images/r5ctrlr-xu1st1/boot.bin \
+# tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic:1
+#
+
+# new command with mcopy
+## 1. Verify the exact byte offset of Partition 1 (ESP / FAT32)
+#parted -s tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic unit B print
+# 2. Copy boot.bin directly into Partition 1 (at offset 32768B)
+mcopy -o -i tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic@@32768 \
+    tmp/deploy/images/r5ctrlr-xu1st1/boot.bin ::/boot.bin
+## 3. Verify boot.bin is inside the partition
+#mdir -i tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic@@32768 ::
+
+# now that boot.bin has been copied to the image, let's recompute blockmap
 sudo bmaptool create \
   -o tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic.bmap \
   tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic

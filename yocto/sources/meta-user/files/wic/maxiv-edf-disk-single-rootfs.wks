@@ -1,0 +1,11 @@
+# Partitioned disk image for MaxIV Yocto (based on Xilinx EDF)
+# SD card size is 32 GB minimum
+#
+# layout:
+#     /efi    512 MB              - a place for BOOT.bin and Arm SystemReady-compatible EFI firmware update capsules
+#     /        27 GB              - general-purpose, yocto-built Linux user-space filesystem
+
+part  /efi       --source bootimg-efi-amd --sourceparams="loader=${EFI_PROVIDER},rootfs_uuid=${ROOTFS_PART_UUID}" --fixed-size=512M  --align 16 --fstype=vfat  --use-label  --label esp --active  --mbr  --use-uuid  --part-type="${ESP_PART_TYPE}"  --part-name="ESP"
+part  /          --source rootfs  --fixed-size=27G   --align 4  --fstype=ext4  --use-label  --label root --uuid="${ROOTFS_PART_UUID}"  --use-uuid --part-type="${ROOTFS_PART_TYPE}"
+
+bootloader --ptable gpt-hybrid

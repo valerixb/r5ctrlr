@@ -7,6 +7,8 @@ Two FPGA cards are supported:
 - [Xilinx ZCU102](https://www.amd.com/en/products/adaptive-socs-and-fpgas/evaluation-boards/ek-u1-zcu102-g.html)
 - [Enclustra Mercury+ XU1 (ME-XU1-6EG-1I-D11E)](https://www.enclustra.com/en/products/system-on-chip-modules/mercury-xu1/) with [ST1 baseboard](https://www.enclustra.com/en/products/base-boards/mercury-st1/).
 
+Xilinx/AMD development tool version is 2026.2.
+
 
 <!-- TOC --><a name="contents"></a>
 # Contents
@@ -30,7 +32,7 @@ Two FPGA cards are supported:
       + [Build linux image](#build-linux-image)
       + [Make an SD card from the compiled image](#make-an-sd-card-from-the-compiled-image)
         - [Serial TTYs](#serial-ttys)
-          * [Serial TTYs for Zcu102](#serial-ttys-for-zcu102)
+          * [Serial TTYs for ZCU102](#serial-ttys-for-zcu102)
           * [Serial TTYs for Enclustra XU1+ST1](#serial-ttys-for-enclustra-xu1+st1)
       + [Script for additional boot configuration](#script-for-additional-boot-configuration)
       + [Script for additional kernel configuration](#script-for-additional-kernel-configuration)
@@ -96,7 +98,7 @@ Start a local yocto project using Xilinx EDF as a base (note the manifest select
 cd <base dir>
 mkdir -p yocto-prj
 cd yocto-prj
-repo init -u https://github.com/Xilinx/yocto-manifests.git -b rel-v2025.2 -m default-edf.xml
+repo init -u https://github.com/Xilinx/yocto-manifests.git -b refs/tags/amd-edf-rel-v26.11 -m default-edf.xml
 repo sync
 repo start r5ctrlr_devel --all
 source edf-init-build-env
@@ -127,7 +129,7 @@ Then, still in the board-specific directory, we have to generate a "system devic
 cd <base dir>/vivado-prj/zcu102
 sdtgen -xsa design_1_wrapper.xsa \
        -dir output_sdt \
-       -board_dts zcu102-rev1.0
+       -user_dts zcu102-rev1.0.dtsi
 ```
 
 <!-- TOC --><a name="sdt-for-enclustra-xu1+st1"></a>
