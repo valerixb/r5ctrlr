@@ -1,5 +1,12 @@
+Enclustra MAC address readout from EEPROM
+
+Add ENCLUSTRA_EEPROM_MAC driver that reads the MAC address from the
+module EEPROM and configures the MAC addresses in the environment.
+
+Upstream-Status: Inappropriate [vendor specific]
+
 diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index 6009d55..1162eb0 100644
+index dde773a..47c6c0b 100644
 --- a/drivers/misc/Kconfig
 +++ b/drivers/misc/Kconfig
 @@ -83,6 +83,14 @@ config GATEWORKS_SC
@@ -14,17 +21,17 @@ index 6009d55..1162eb0 100644
 +	  Reads the MAC address out of the EEPROM and configures the MAC
 +	  Addresses in the environment.
 +
- config ROCKCHIP_EFUSE
-         bool "Rockchip e-fuse support"
+ config QCOM_GENI
+ 	bool "Qualcomm Generic Interface (GENI) driver"
  	depends on MISC
 diff --git a/drivers/misc/Makefile b/drivers/misc/Makefile
-index dac805e..809d98a 100644
+index 1d950f7..6251ea9 100644
 --- a/drivers/misc/Makefile
 +++ b/drivers/misc/Makefile
-@@ -33,6 +33,7 @@ obj-$(CONFIG_ALTERA_SYSID) += altera_sysid.o
+@@ -32,6 +32,7 @@ endif
+ obj-$(CONFIG_ALTERA_SYSID) += altera_sysid.o
  obj-$(CONFIG_ATSHA204A) += atsha204a-i2c.o
  obj-$(CONFIG_CBMEM_CONSOLE) += cbmem_console.o
- obj-$(CONFIG_DS4510)  += ds4510.o
 +obj-$(CONFIG_ENCLUSTRA_EEPROM_MAC) += eeprom-mac.o
  obj-$(CONFIG_FSL_DEVICE_DISABLE) += fsl_devdis.o
  obj-$(CONFIG_FSL_IFC) += fsl_ifc.o

@@ -37,7 +37,7 @@ mcopy -o -i tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cort
 sudo bmaptool create \
   -o tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic.bmap \
   tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic
-#save image to local folder
+# save image to local folder
 cp tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic \
    ./saved_images/xu1st1/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic
 cp tmp/deploy/images/amd-cortexa53-common/edf-linux-disk-image-amd-cortexa53-common.rootfs.wic.bmap \

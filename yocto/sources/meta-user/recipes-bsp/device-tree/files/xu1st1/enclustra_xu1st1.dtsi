@@ -1,7 +1,12 @@
 #include "include/dt-bindings/phy/phy.h"
 
 / {
-	model = "Enclustra ZynqMP SOM";
+  model = "Enclustra ZynqMP SOM";
+
+  aliases {
+    ethernet0 = &gem0;
+    ethernet1 = &gem3;
+  };
 };
 
 &sdhci0 {
@@ -79,10 +84,12 @@
 	};
 };
 
+/*
 &psgtr {
 	clocks = <&ref100>, <&ref27>;
 	clock-names = "ref2", "ref3";
 };
+*/
 
 &i2c0 {
 		clock-frequency = <100000>;

@@ -1,5 +1,11 @@
+Enclustra ZynqMP board patch.
+
+Read MAC from EEPROM on SPI bus.
+
+Upstream-Status: Inappropriate [vendor specific]
+
 diff --git a/board/xilinx/Kconfig b/board/xilinx/Kconfig
-index f7152d6..8fdab86 100644
+index 5c3240d..54a8271 100644
 --- a/board/xilinx/Kconfig
 +++ b/board/xilinx/Kconfig
 @@ -85,3 +85,13 @@ config FRU_SC
@@ -125,7 +131,7 @@ index 0000000..9196e04
 +#endif
 +}
 diff --git a/board/xilinx/zynqmp/Makefile b/board/xilinx/zynqmp/Makefile
-index 6476f20..d2a412b 100644
+index 5b2b6e1..c017c95 100644
 --- a/board/xilinx/zynqmp/Makefile
 +++ b/board/xilinx/zynqmp/Makefile
 @@ -4,6 +4,7 @@
@@ -137,24 +143,24 @@ index 6476f20..d2a412b 100644
  ifneq ($(CONFIG_XILINX_PS_INIT_FILE),"")
  PS_INIT_FILE := $(shell cd $(srctree); readlink -f $(CONFIG_XILINX_PS_INIT_FILE))
 diff --git a/common/board_r.c b/common/board_r.c
-index 23ebc41..460ddbf 100644
+index 00f2938..916347d 100644
 --- a/common/board_r.c
 +++ b/common/board_r.c
-@@ -749,6 +749,12 @@ static init_fnc_t init_sequence_r[] = {
- #ifdef CONFIG_BOARD_LATE_INIT
- 	board_late_init,
+@@ -768,6 +768,12 @@ static void initcall_run_r(void)
+ #if CONFIG_IS_ENABLED(BOARD_LATE_INIT)
+ 	INITCALL(board_late_init);
  #endif
-+#ifdef CONFIG_ENCLUSTRA_QSPI_FLASHMAP
-+	enclustra_board,
++#if CONFIG_IS_ENABLED(ENCLUSTRA_QSPI_FLASHMAP)
++	INITCALL(enclustra_board);
 +#endif
-+#ifdef CONFIG_ENCLUSTRA_EEPROM_MAC
-+	enclustra_common,
++#if CONFIG_IS_ENABLED(ENCLUSTRA_EEPROM_MAC)
++	INITCALL(enclustra_common);
 +#endif
- #ifdef CONFIG_BITBANGMII
- 	bb_miiphy_init,
+ #if CONFIG_IS_ENABLED(PCI_ENDPOINT)
+ 	INITCALL(pci_ep_init);
  #endif
 diff --git a/include/init.h b/include/init.h
-index 2c10171..cd6cdf1 100644
+index 1e375da..50ba685 100644
 --- a/include/init.h
 +++ b/include/init.h
 @@ -337,6 +337,8 @@ int board_early_init_f(void);
