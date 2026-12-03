@@ -253,11 +253,29 @@ On the other hand, the R5 processor uses UART1, which has been connected in Viva
 
 <!-- TOC --><a name="script-for-additional-boot-configuration"></a>
 ### Script for additional boot configuration
-In the build directory another shell script is supplied; it's called `zcu102-u-boot-config` for the ZCU102 board and `xu1st1-u-boot-config` for Enclustra XU1+ST1; it does the menuconfig for bootbin and, after you close the GUI, it saves the temporary configuration file to a safe position in the meta-user layer (very important!).
+In the build directory another shell script is supplied; it's called `zcu102-u-boot-config` for the ZCU102 board and `xu1st1-u-boot-config` for Enclustra XU1+ST1; it does the menuconfig for bootbin and, after you close the GUI, it saves the temporary configuration file to a safe position in the meta-user layer (very important!). Please note that this new file will contain all the configuration and not only the difference with the 'default' (as the one provided in this repo does) and it will overwrite the previous one, so you may want to make a backup copy in advance. 
+
+For ZCU102 the file is:
+```
+<base dir>/yocto-prj/sources/meta-user/recipes-bsp/u-boot/files/zcu102/usr-u-boot.cfg
+```
+while for Enclustra XU1+ST1 it is:
+```
+<base dir>/yocto-prj/sources/meta-user/recipes-bsp/u-boot/files/xu1st1/usr-u-boot.cfg
+```
 
 <!-- TOC --><a name="script-for-additional-kernel-configuration"></a>
 ### Script for additional kernel configuration
-In the build directory another shell script is supplied; it's called `zcu102-kernel-config` for the ZCU102 board and `xu1st1-kernel-config` for Enclustra XU1+ST1; it does the menuconfig for the kernel and, after you close the GUI, it saves the temporary configuration file to a safe position in the meta-user layer (very important!).
+In the build directory another shell script is supplied; it's called `zcu102-kernel-config` for the ZCU102 board and `xu1st1-kernel-config` for Enclustra XU1+ST1; it does the menuconfig for the kernel and, after you close the GUI, it saves the temporary configuration file to a safe position in the meta-user layer (very important!). Please note that this new file will contain all the configuration and not only the difference with the 'default' (as the one provided in this repo does) and it will overwrite the previous one, so you may want to make a backup copy in advance. 
+
+For ZCU102 the file is:
+```
+<base dir>/yocto-prj/sources/meta-user/recipes-kernel/linux/linux-xlnx/zcu102/usr.cfg
+```
+while for Enclustra XU1+ST1 it is:
+```
+<base dir>/yocto-prj/sources/meta-user/recipes-kernel/linux/linux-xlnx/xu1st1/usr.cfg
+```
 
 
 <!-- TOC --><a name="use-yocto-to-build-the-linux-sdk"></a>
