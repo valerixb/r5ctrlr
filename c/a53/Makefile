@@ -8,7 +8,7 @@ OBJ_COMMON = platform.o rproc.o rsc_table.o sample_shmem.o
 TARGET = A53app.elf
 SYSROOT_PATH = ../../../sdk-linux/sysroots/cortexa72-cortexa53-amd-linux
 
-CC = /tools/Xilinx/2025.2/Vitis/gnu/aarch64/lin/aarch64-linux/bin/aarch64-linux-gnu-gcc
+CC = /tools/Xilinx/2026.2/Vitis/gnu/aarch64/lin/aarch64-linux/bin/aarch64-linux-gnu-gcc
 CFLAGS = -O0 -g3 -Wall -I../common \
          --sysroot=$(SYSROOT_PATH) \
          -I$(SYSROOT_PATH)/usr/include
